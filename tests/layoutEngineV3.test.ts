@@ -3,9 +3,9 @@ import { resolveLayoutV3 } from '../src/utils/layoutEngineV3';
 import type { Member } from '../src/types';
 
 const members: Member[] = [
-  { id: 'a', fullName: 'A', gender: 'male', generation: 1, branchId: 'b', orderInFamily: 1 },
-  { id: 'b', fullName: 'B', gender: 'male', generation: 1, branchId: 'b', orderInFamily: 2 },
-  { id: 'c', fullName: 'C', gender: 'female', generation: 2, branchId: 'b', orderInFamily: 1, fatherId: 'a' },
+  { id: 'a', fullName: 'A', gender: 'male', generation: 1, branchId: 'b', orderInFamily: 1, isAlive: true },
+  { id: 'b', fullName: 'B', gender: 'male', generation: 1, branchId: 'b', orderInFamily: 2, isAlive: true },
+  { id: 'c', fullName: 'C', gender: 'female', generation: 2, branchId: 'b', orderInFamily: 1, fatherId: 'a', isAlive: true },
 ];
 
 const positions = new Map([

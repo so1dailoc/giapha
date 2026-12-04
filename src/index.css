@@ -156,6 +156,11 @@ textarea:focus-visible {
 .clan-app-shell .theme-button { background-color: var(--clan-button, #d4a72c); color: var(--clan-button-text, #3b0207); }
 .clan-app-shell .theme-muted { color: var(--clan-muted, #f3c969); }
 
+@media (max-width: 639px) {
+  .clan-app-shell input[type="text"], .clan-app-shell select { font-size: 16px; min-height: 44px; }
+  .clan-mobile-nav button { min-width: 44px; min-height: 44px; }
+}
+
 /* ===== Global interface theme hardening =====
    Most of the legacy UI was authored with Tailwind amber/red/slate utilities.
    The selectors below deliberately sit after Tailwind so a selected AdminCP

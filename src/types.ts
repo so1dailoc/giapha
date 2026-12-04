@@ -157,6 +157,7 @@ export type TreeLayoutMode = 'auto' | 'hybrid' | 'manual';
 export type ManualTreeLayout = Record<string, { x: number; y: number }>;
 
 export interface FamilyTreeSettings {
+  enableTreeSearchNavigation?: boolean;
   theme: 'traditional' | 'modern';
   fontFamily?: 'be-vietnam' | 'merriweather' | 'sans';
   showSpouses: boolean;

@@ -646,7 +646,7 @@ export default function App() {
           {/* Brand & Crest */}
           <div className="flex items-center gap-3.5 text-center md:text-left">
             <div className="w-12 h-12 rounded-2xl bg-gradient-to-b from-amber-400 to-amber-600 p-0.5 shadow-lg flex-shrink-0">
-              <div className="w-full h-full bg-[#350207] rounded-[14px] flex items-center justify-center border border-amber-300/40">
+              <div className="w-full h-full bg-[color:var(--clan-nav)] rounded-[14px] flex items-center justify-center border border-amber-300/40">
                 <Crown className="w-6 h-6 text-amber-300 drop-shadow" />
               </div>
             </div>
@@ -765,7 +765,7 @@ export default function App() {
 
         {/* Upcoming Anniversary Notice Banner */}
         {upcomingEvent && (
-          <div className="bg-[#240104] border-t border-amber-500/20 px-4 py-1.5 text-xs text-amber-300 flex items-center justify-center gap-2">
+          <div className="bg-[color:var(--clan-nav)] border-t border-amber-500/20 px-4 py-1.5 text-xs text-amber-300 flex items-center justify-center gap-2">
             <Bell className="w-3.5 h-3.5 text-amber-400 animate-bounce" />
             <span>
               <b>Sự kiện sắp tới:</b> {upcomingEvent.title} (Ngày {upcomingEvent.lunarDay}/{upcomingEvent.lunarMonth} Âm lịch).
@@ -1193,7 +1193,7 @@ export default function App() {
       )}
 
       {/* Footer */}
-      <footer className="bg-[#120103] border-t border-amber-500/20 py-6 text-center text-xs text-amber-300/60 mb-12 sm:mb-0">
+      <footer className="bg-[color:var(--clan-nav)] border-t border-amber-500/20 py-6 text-center text-xs text-amber-300/60 mb-12 sm:mb-0">
         <div className="max-w-7xl mx-auto px-4 space-y-2">
           <p className="font-serif font-bold text-amber-200 tracking-wider">
             {clanInfo.ancestralHall} • {clanInfo.address}

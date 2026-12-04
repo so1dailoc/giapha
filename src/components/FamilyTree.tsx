@@ -903,8 +903,6 @@ export const FamilyTree: React.FC<FamilyTreeProps> = ({
           source: parentId,
           target: m.id,
           type: isLargeTree ? 'straight' : 'smoothstep',
-          sourcePosition: Position.Bottom,
-          targetPosition: Position.Top,
           animated: !isLargeTree && (isAncestralLine || isHighlightedFamily),
           style: {
             stroke: isAncestralLine
@@ -960,7 +958,7 @@ export const FamilyTree: React.FC<FamilyTreeProps> = ({
     manualPositions,
   ]);
 
-  const [nodes, setNodes, onNodesChange] = useNodesState(initialNodes);
+  const [nodes, setNodes, onNodesChange] = useNodesState<Node<FamilyTreeNodeData>>(initialNodes);
   const [edges, setEdges, onEdgesChange] = useEdgesState(initialEdges);
 
   const handleNodesChange = useCallback((changes: any[]) => {
@@ -1012,7 +1010,9 @@ export const FamilyTree: React.FC<FamilyTreeProps> = ({
       setNodes(initialNodes);
     } else {
       setNodes((current) => {
-        const currentById = new Map(current.map((n) => [n.id, n]));
+        const currentById = new Map<string, Node<FamilyTreeNodeData>>(
+          current.map((n): [string, Node<FamilyTreeNodeData>] => [n.id, n])
+        );
         return initialNodes.map((n) => {
           const live = currentById.get(n.id);
           return live ? { ...n, position: live.position } : n;

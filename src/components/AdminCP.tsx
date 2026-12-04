@@ -89,7 +89,7 @@ interface AdminCPProps {
 }
 
 const GenealogyIntegrityPanel: React.FC<{ members: Member[]; onEdit: (member: Member) => void }> = ({ members, onEdit }) => {
-  const byId = new Map(members.map((m) => [m.id, m]));
+  const byId = new Map<string, Member>(members.map((m): [string, Member] => [m.id, m]));
   const issues: { member: Member; message: string }[] = [];
   const seen = new Set<string>();
   for (const member of members) {

@@ -178,33 +178,44 @@ export default function App() {
 
       // Chỉ tải dữ liệu lõi khi khởi động. Lịch giỗ vẫn tải một lần vì nó phục vụ
       // thông báo sự kiện ở header; Tư liệu và Bảng tin được lazy-load theo menu.
-      const [{ data: sessionData }, membersResult, coreData, initialEvents] = await Promise.all([
-        supabase.auth.getSession(),
-        fetchMembersFromSupabase(),
-        fetchCoreClanDataFromSupabase(),
-        fetchEventsFromSupabase(),
-      ]);
+      try {
+        const [{ data: sessionData }, membersResult, coreData, initialEvents] = await Promise.all([
+          supabase.auth.getSession(),
+          fetchMembersFromSupabase(),
+          fetchCoreClanDataFromSupabase(),
+          fetchEventsFromSupabase(),
+        ]);
 
-      if (!mounted) return;
+        if (!mounted) return;
 
-      if (membersResult.members && membersResult.members.length > 0) setMembers(membersResult.members);
-      if (coreData.clanInfo) setClanInfo((prev) => ({ ...prev, ...coreData.clanInfo }));
-      if (coreData.branches?.length) setBranches(coreData.branches);
-      if (initialEvents.length) setEvents(initialEvents);
+        if (membersResult.members && membersResult.members.length > 0) setMembers(membersResult.members);
+        if (coreData.clanInfo) setClanInfo((prev) => ({ ...prev, ...coreData.clanInfo }));
+        if (coreData.branches?.length) setBranches(coreData.branches);
+        if (initialEvents.length) setEvents(initialEvents);
 
-      if (sessionData.session?.user) {
-        const profile = await fetchCurrentClanUser(sessionData.session.user);
-        if (mounted && profile) {
-          setCurrentUser(profile);
-          setUserRole(profile.role);
-          if (profile.role === 'super_admin') {
-            const dbUsers = await fetchClanUsersFromSupabase();
-            if (mounted && dbUsers.length) setClanUsers(dbUsers);
+        if (sessionData.session?.user) {
+          const profile = await fetchCurrentClanUser(sessionData.session.user);
+          if (mounted && profile) {
+            setCurrentUser(profile);
+            setUserRole(profile.role);
+            if (profile.role === 'super_admin') {
+              const dbUsers = await fetchClanUsersFromSupabase();
+              if (mounted && dbUsers.length) setClanUsers(dbUsers);
+            }
           }
         }
+      } catch (error) {
+        // A network, Auth, or schema failure must not trap visitors behind the
+        // splash screen. The bundled genealogy remains available as a safe
+        // read-only fallback until Supabase can be reached again.
+        console.error('Không thể tải dữ liệu Supabase khi khởi động:', error);
+        if (mounted) {
+          setSaveToast('Không thể đồng bộ dữ liệu mới nhất. Đang hiển thị dữ liệu dự phòng.');
+          window.setTimeout(() => setSaveToast(null), 5000);
+        }
+      } finally {
+        if (mounted) setAuthLoading(false);
       }
-
-      if (mounted) setAuthLoading(false);
     };
 
     load();

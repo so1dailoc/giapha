@@ -2017,6 +2017,10 @@ export const AdminCP: React.FC<AdminCPProps> = ({
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <label className="p-3 rounded-lg bg-white border border-slate-200 flex items-start gap-2 cursor-pointer">
+                      <input type="checkbox" checked={clanForm.defaultTreeSettings?.enableTreeSearchNavigation ?? true} onChange={(e) => setClanForm({ ...clanForm, defaultTreeSettings: { ...clanForm.defaultTreeSettings, enableTreeSearchNavigation: e.target.checked } })} />
+                      <span className="text-sm font-semibold">Cho phép tìm và đưa thành viên vào giữa cây, và quay về toàn cảnh</span>
+                    </label>
                     <div className="p-3 rounded-lg bg-white border border-slate-200">
                       <label className="text-xs font-bold text-slate-800 block mb-1">Chiều cao cây trên Mobile</label>
                       <div className="flex items-center gap-2">

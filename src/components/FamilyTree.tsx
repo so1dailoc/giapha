@@ -1243,7 +1243,7 @@ export const FamilyTree: React.FC<FamilyTreeProps> = ({
         </div>
 
         {/* Quick Search bar inside Tree with live dropdown */}
-        <div className="relative">
+        {(adminDefaults?.enableTreeSearchNavigation ?? true) && <div className="relative">
           <form onSubmit={handleQuickSearch} className="flex items-center">
             <div className="relative">
               <input
@@ -1256,7 +1256,8 @@ export const FamilyTree: React.FC<FamilyTreeProps> = ({
                   setTreeSearchQuery(e.target.value);
                   setIsSearchOpen(true);
                 }}
-                placeholder="Tìm nhanh thành viên..."
+                placeholder="Tìm người trong cây..."
+                aria-label="Tìm người và đưa vào giữa cây"
                 className={`text-xs px-3 py-1.5 pl-8 pr-7 rounded-lg border transition-all w-36 sm:w-56 focus:outline-none ${
                   isTraditional
                     ? 'bg-amber-950/60 border-amber-500/40 text-amber-100 placeholder-amber-400/50 focus:border-amber-300 focus:bg-amber-950/90 shadow-inner'
@@ -1287,6 +1288,7 @@ export const FamilyTree: React.FC<FamilyTreeProps> = ({
               )}
             </div>
           </form>
+          {settings.viewMode === 'graph_canvas' && <button type="button" className="mt-1 px-3 py-2 text-sm rounded-lg border border-current" onClick={() => { setFocusedMemberId(null); setTreeSearchQuery(''); setIsSearchOpen(false); rfInstance?.fitView?.({ padding: 0.2, duration: 600 }); }}>Quay về toàn cảnh</button>}
 
           {/* Live Search Suggestions Dropdown */}
           {isSearchOpen && treeSearchQuery.trim() && (
@@ -1351,7 +1353,7 @@ export const FamilyTree: React.FC<FamilyTreeProps> = ({
               </div>
             </>
           )}
-        </div>
+        </div>}
 
         {/* Toolbar & Action Buttons */}
         <div className="flex items-center gap-2 flex-wrap">
@@ -1426,6 +1428,7 @@ export const FamilyTree: React.FC<FamilyTreeProps> = ({
               setSettings((prev) => ({
                 ...prev,
                 theme: prev.theme === 'traditional' ? 'modern' : 'traditional',
+                interfaceThemePreset: prev.theme === 'traditional' ? 'modern' : 'traditional',
               }))
             }
             className={`px-2.5 py-1.5 text-xs font-semibold rounded-lg flex items-center gap-1.5 border transition-all ${
